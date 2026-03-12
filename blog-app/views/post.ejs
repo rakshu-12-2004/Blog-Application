@@ -1,0 +1,39 @@
+<%- include('partials/header', { pageTitle: post.title }) %>
+
+<article class="single-post">
+  <div class="container container--narrow">
+    <a href="/" class="back-link">← All posts</a>
+
+    <header class="single-post__header">
+      <div class="single-post__meta">
+        <span class="post-card__author"><%= post.author %></span>
+        <span class="post-card__sep">·</span>
+        <time><%= formatDate(post.date) %></time>
+        <span class="post-card__sep">·</span>
+        <span><%= post.readTime %> min read</span>
+      </div>
+      <h1 class="single-post__title"><%= post.title %></h1>
+    </header>
+
+    <div class="single-post__divider"></div>
+
+    <div class="single-post__body">
+      <% post.content.split('\n').forEach(para => { %>
+        <% if (para.trim()) { %>
+          <p><%= para %></p>
+        <% } %>
+      <% }) %>
+    </div>
+
+    <footer class="single-post__footer">
+      <div class="single-post__footer-actions">
+        <a href="/posts/<%= post.id %>/edit" class="btn btn--primary">Edit post</a>
+        <form action="/posts/<%= post.id %>/delete" method="POST">
+          <button type="submit" class="btn btn--danger" onclick="return confirm('Delete this post permanently?')">Delete post</button>
+        </form>
+      </div>
+    </footer>
+  </div>
+</article>
+
+<%- include('partials/footer') %>
